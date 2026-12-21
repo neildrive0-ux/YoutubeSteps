@@ -320,6 +320,12 @@ export const PAGES: Record<string, PageMeta> = {
     description: 'How Ai Landscaping & Snow Removal collects and uses information from quote requests, lead forms, cookies, Google Ads and Meta.',
     breadcrumb: 'Privacy policy',
   },
+  '/snow-estimate': {
+    path: '/snow-estimate',
+    title: `Snow Removal Price Check | Grande Prairie | ${BRAND}`,
+    description: `Answer 5 quick questions to see if your driveway qualifies for seasonal snow removal in Grande Prairie. Plans from $${SITE.priceFrom}/month.`,
+    noindex: true,
+  },
   '/thank-you': {
     path: '/thank-you',
     title: `Thanks, Your Quote Request Was Sent | ${BRAND}`,

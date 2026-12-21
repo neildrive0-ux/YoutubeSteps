@@ -8,6 +8,7 @@ import DrivewaySnowRemovalPage from '@/pages/driveway-snow-removal';
 import SnowRemovalForSeniorsPage from '@/pages/snow-removal-for-seniors';
 import ThankYouPage from '@/pages/thank-you';
 import SnowRemovalQuotePage from '@/pages/snow-removal-quote';
+import SnowEstimatePage from '@/pages/snow-estimate';
 import LandscapingQuotePage from '@/pages/landscaping-quote';
 import SnowAndIceManagementPage from '@/pages/snow-and-ice-management';
 import LandscapeManagementPage from '@/pages/landscape-management';
@@ -22,6 +23,7 @@ function Router() {
       <Switch>
         <Route path="/" component={HomePage} />
         <Route path="/snow-removal-quote" component={SnowRemovalQuotePage} />
+        <Route path="/snow-estimate" component={SnowEstimatePage} />
         <Route path="/landscaping-quote" component={LandscapingQuotePage} />
         <Route path="/snow-and-ice-management" component={SnowAndIceManagementPage} />
         <Route path="/landscape-management" component={LandscapeManagementPage} />
