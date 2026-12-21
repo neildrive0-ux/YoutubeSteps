@@ -103,11 +103,13 @@ async function sendQuoteNotification(
     email: string;
     address: string;
     propertyAreas: string[];
+    quizAnswers?: string;
   },
   req: Request,
 ): Promise<void> {
   const from = process.env.QUOTE_FROM_EMAIL?.trim() || DEFAULT_FROM_EMAIL;
-  const subject = `New ${serviceType(quote.propertyAreas)} quote request from ${quote.name}`;
+  const fromQuiz = Boolean(quote.quizAnswers);
+  const subject = `New ${fromQuiz ? "QUALIFIED " : ""}${serviceType(quote.propertyAreas)} quote request from ${quote.name}`;
   const text = [
     "New quote request from the Ai Landscaping & Snow Removal website",
     "",
@@ -117,6 +119,7 @@ async function sendQuoteNotification(
     `Email: ${quote.email || "(not given)"}`,
     `Property address: ${quote.address}`,
     `Requested: ${formatPropertyAreas(quote.propertyAreas)}`,
+    ...(fromQuiz ? ["", "Qualified through the website quiz:", quote.quizAnswers as string] : []),
   ].join("\n");
   const html = `
     <h2>New quote request</h2>
@@ -128,6 +131,7 @@ async function sendQuoteNotification(
       <tr><td><strong>Email</strong></td><td>${escapeHtml(quote.email || "(not given)")}</td></tr>
       <tr><td><strong>Property address</strong></td><td>${escapeHtml(quote.address)}</td></tr>
       <tr><td><strong>Requested</strong></td><td>${escapeHtml(formatPropertyAreas(quote.propertyAreas))}</td></tr>
+      ${fromQuiz ? `<tr><td><strong>Quiz answers</strong></td><td>${escapeHtml(quote.quizAnswers as string).replaceAll("\n", "<br>")}</td></tr>` : ""}
     </table>
   `;
 
@@ -335,7 +339,7 @@ router.post("/quote-requests", async (req, res): Promise<void> => {
     res.status(201).json(CreateQuoteRequestResponse.parse(quoteRequest));
 
     void Promise.allSettled([
-      sendQuoteNotification(quoteRequest, req),
+      sendQuoteNotification({ ...quoteRequest, quizAnswers: parsed.data.quizAnswers }, req),
       quoteRequest.email ? sendClientConfirmation(quoteRequest, req) : Promise.resolve(),
     ]).then(([businessEmail, clientEmail]) => {
       if (businessEmail.status === "rejected") {
