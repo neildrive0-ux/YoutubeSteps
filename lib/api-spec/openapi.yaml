@@ -109,6 +109,9 @@ components:
         website:
           type: string
           maxLength: 200
+        quizAnswers:
+          type: string
+          maxLength: 1000
       required:
         - requestId
         - name
