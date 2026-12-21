@@ -48,7 +48,8 @@ export const CreateQuoteRequestBody = zod.object({
   "email": zod.string().max(createQuoteRequestBodyEmailMax),
   "address": zod.string().min(createQuoteRequestBodyAddressMin).max(createQuoteRequestBodyAddressMax),
   "propertyAreas": zod.array(zod.enum(['driveway', 'sidewalk', 'staircase', 'back-alley-parking-pad', 'ice-control', 'lawn-mowing', 'yard-cleanup', 'garden-beds', 'hedge-trimming', 'sod-and-seeding', 'landscape-project'])).min(1).max(createQuoteRequestBodyPropertyAreasMax),
-  "website": zod.string().max(createQuoteRequestBodyWebsiteMax).optional()
+  "website": zod.string().max(createQuoteRequestBodyWebsiteMax).optional(),
+  "quizAnswers": zod.string().max(1000).optional()
 })
 
 export const CreateQuoteRequestResponse = zod.object({
