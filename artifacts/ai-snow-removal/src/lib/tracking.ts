@@ -83,11 +83,19 @@ export function trackPageView(path: string) {
 }
 
 // Fired on the thank-you page after a real form submission (one conversion per request).
-export function trackLead(service: ServiceKind) {
+// Meta only gets a "Lead" for people who passed the /snow-estimate quiz, so the pixel learns from
+// qualified buyers. Regular quote-form submissions are sent to Meta as a custom event instead.
+export function trackLead(service: ServiceKind, qualified = false) {
   const label = service === 'landscaping' ? TRACKING.landscapingLeadLabel : TRACKING.snowLeadLabel;
   gtag('event', 'conversion', { send_to: `${TRACKING.googleAdsId}/${label}` });
   gtag('event', 'generate_lead', { service_type: service });
-  window.fbq?.('track', 'Lead', { content_category: service });
+  if (qualified) window.fbq?.('track', 'Lead', { content_category: service, content_name: 'snow-estimate-quiz' });
+  else window.fbq?.('trackCustom', 'QuoteFormSubmit', { content_category: service });
+}
+
+// Someone answered a disqualifying quiz question (not a conversion, just for reporting).
+export function trackQuizDisqualified(question: string) {
+  window.fbq?.('trackCustom', 'QuizDisqualified', { question });
 }
 
 // Every clickable phone number on the site calls this.
