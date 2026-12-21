@@ -111,7 +111,7 @@ export function SiteHeader() {
             <Phone size={15} className="text-ice" /> {SITE.phoneDisplay}
           </a>
           <Link
-            href="/snow-removal-quote"
+            href="/snow-estimate"
             onClick={() => trackQuoteClick('header')}
             className="ml-1 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-ice px-5 py-2.5 text-sm font-extrabold uppercase tracking-[0.06em] text-ink hover:bg-ice-soft transition-colors"
             data-testid="button-header-quote"
@@ -168,7 +168,7 @@ export function SiteHeader() {
             </a>
           </nav>
           <div className="mt-auto grid gap-3 pt-8">
-            <Link href="/snow-removal-quote" onClick={() => trackQuoteClick('mobile-menu-snow')} className="inline-flex items-center justify-center gap-2 rounded-full bg-ice px-6 py-4 font-extrabold uppercase tracking-[0.06em] text-ink">
+            <Link href="/snow-estimate" onClick={() => trackQuoteClick('mobile-menu-snow')} className="inline-flex items-center justify-center gap-2 rounded-full bg-ice px-6 py-4 font-extrabold uppercase tracking-[0.06em] text-ink">
               Snow Removal Quote <ArrowRight size={18} />
             </Link>
             <Link href="/landscaping-quote" onClick={() => trackQuoteClick('mobile-menu-landscaping')} className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-4 font-extrabold uppercase tracking-[0.06em] text-white">

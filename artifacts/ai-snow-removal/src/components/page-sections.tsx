@@ -67,7 +67,7 @@ export function PageHero({
   title,
   intro,
   points,
-  quoteHref = '/snow-removal-quote',
+  quoteHref = '/snow-estimate',
   quoteLabel = 'Get a Free Quote',
   photo,
   fallback = 'hero-fallback',
@@ -271,7 +271,7 @@ export function QuoteCtaBand({ title = 'Ready when the snow is.', intro, snow = 
           {intro ?? 'Pick the quote you need. We call you back with a straight price, with no commitment until you sign.'}
         </p>
         <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-          <PillLink href="/snow-removal-quote" track="cta-band-snow">Snow &amp; Ice Quote</PillLink>
+          <PillLink href="/snow-estimate" track="cta-band-snow">Snow &amp; Ice Quote</PillLink>
           <PillLink href="/landscaping-quote" variant="outline-light" track="cta-band-landscaping">Landscaping Quote</PillLink>
         </div>
         <a href={SITE.phoneHref} onClick={trackCallClick} className="mt-8 inline-flex items-center gap-2 text-lg font-bold text-white hover:text-ice">

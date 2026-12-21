@@ -14,7 +14,7 @@ const columns = [
       { href: '/seasonal-snow-removal-contracts', label: 'Seasonal contracts' },
       { href: '/snow-removal-prices', label: 'Snow removal prices' },
       { href: '/snow-removal-for-seniors', label: 'Snow removal for seniors' },
-      { href: '/snow-removal-quote', label: 'Snow removal quote' },
+      { href: '/snow-estimate', label: 'Snow removal quote' },
     ],
   },
   {
@@ -43,7 +43,7 @@ export function Footer() {
             <p className="mt-6 hidden max-w-sm leading-relaxed text-slate-300 md:block">
               Snow &amp; ice management and landscaping for homes in Grande Prairie, Sexsmith, Clairmont and the County of Grande Prairie, Alberta. Fully insured in Alberta.
             </p>
-            <Link href="/snow-removal-quote" onClick={() => trackQuoteClick('footer')} className="mt-6 hidden items-center gap-2 rounded-full bg-ice px-6 py-3.5 text-sm font-extrabold uppercase tracking-[0.06em] text-ink hover:bg-ice-soft md:inline-flex">
+            <Link href="/snow-estimate" onClick={() => trackQuoteClick('footer')} className="mt-6 hidden items-center gap-2 rounded-full bg-ice px-6 py-3.5 text-sm font-extrabold uppercase tracking-[0.06em] text-ink hover:bg-ice-soft md:inline-flex">
               Get a Quote
             </Link>
           </div>

@@ -68,7 +68,7 @@ function MobileCtaBar() {
           <FileText size={17} aria-hidden="true" /> Fill the Form
         </a>
       ) : (
-        <Link href="/snow-removal-quote" onClick={() => trackQuoteClick('mobile-bar')} className="inline-flex items-center justify-center gap-2 rounded-full bg-ice py-3.5 text-sm font-extrabold uppercase tracking-[0.06em] text-ink">
+        <Link href="/snow-estimate" onClick={() => trackQuoteClick('mobile-bar')} className="inline-flex items-center justify-center gap-2 rounded-full bg-ice py-3.5 text-sm font-extrabold uppercase tracking-[0.06em] text-ink">
           <FileText size={17} aria-hidden="true" /> Get a Quote
         </Link>
       )}

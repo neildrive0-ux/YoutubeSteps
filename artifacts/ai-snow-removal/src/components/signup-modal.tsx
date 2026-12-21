@@ -93,7 +93,7 @@ export function SignUpModal({ onClose }: { onClose: () => void }) {
           )}
 
           <div className="flex flex-col sm:flex-row gap-4 pt-4 border-t border-white/10 mt-2">
-            <button className="flex-1 inline-flex items-center justify-center gap-2 bg-ice hover:bg-ice-soft text-ink font-bold px-6 py-4 rounded-full transition-colors" type="button" onClick={() => { onClose(); setLocation('/snow-removal-quote'); }} data-testid="button-modal-quote">
+            <button className="flex-1 inline-flex items-center justify-center gap-2 bg-ice hover:bg-ice-soft text-ink font-bold px-6 py-4 rounded-full transition-colors" type="button" onClick={() => { onClose(); setLocation('/snow-estimate'); }} data-testid="button-modal-quote">
               Request a quote <ArrowRight size={16} />
             </button>
             <button className="flex-1 inline-flex items-center justify-center gap-2 bg-raise hover:bg-white/5 border border-white/10 text-slate-300 font-bold px-6 py-4 rounded-full transition-colors" type="button" onClick={onClose} data-testid="button-modal-close">
