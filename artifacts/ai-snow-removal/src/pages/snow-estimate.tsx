@@ -1,4 +1,4 @@
-import { type FormEvent, useRef, useState } from 'react';
+import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'wouter';
 import { createQuoteRequest } from '@workspace/api-client-react';
 import { ArrowLeft, CheckCircle2, LoaderCircle, Send, X } from 'lucide-react';
@@ -60,6 +60,9 @@ const STEPS: Step[] = [
 ];
 
 const MIN_FILL_MS = 3000;
+// Progress is saved in the browser so someone who taps away and comes back picks up where they stopped.
+const PROGRESS_KEY = 'ai-snow-quiz-progress';
+const PROGRESS_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 function onlyDigits(value: string) {
   let d = value.replace(/\D/g, '');
@@ -91,6 +94,41 @@ export default function SnowEstimatePage() {
   const [error, setError] = useState('');
   const contactShownAt = useRef(0);
   const requestIdRef = useRef<string | null>(null);
+  const restored = useRef(false);
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(PROGRESS_KEY);
+      if (raw) {
+        const saved = JSON.parse(raw) as { step?: number; answers?: number[]; name?: string; address?: string; at?: number };
+        const valid =
+          typeof saved.step === 'number' && saved.step > 0 && saved.step <= STEPS.length &&
+          Array.isArray(saved.answers) && saved.answers.length >= saved.step &&
+          saved.answers.slice(0, saved.step).every((a, i) => Number.isInteger(a) && STEPS[i].options[a] && !STEPS[i].options[a].dq) &&
+          Date.now() - (saved.at ?? 0) < PROGRESS_TTL_MS;
+        if (valid) {
+          setAnswers(saved.answers!.slice(0, saved.step));
+          setStep(saved.step!);
+          setName(saved.name ?? '');
+          setAddress(saved.address ?? '');
+          if (saved.step === STEPS.length) contactShownAt.current = Date.now();
+        }
+      }
+    } catch {
+      // Storage blocked: start fresh.
+    }
+    restored.current = true;
+  }, []);
+
+  useEffect(() => {
+    if (!restored.current) return;
+    try {
+      if (step === 0 && answers.length === 0) window.localStorage.removeItem(PROGRESS_KEY);
+      else window.localStorage.setItem(PROGRESS_KEY, JSON.stringify({ step, answers, name, address, at: Date.now() }));
+    } catch {
+      // Storage blocked: progress just isn't saved.
+    }
+  }, [step, answers, name, address]);
 
   const total = STEPS.length + 1;
   const onContact = step === STEPS.length;
@@ -105,6 +143,12 @@ export default function SnowEstimatePage() {
       setPicked(null);
       if (current.options[index].dq) {
         trackQuizDisqualified(current.key);
+        try {
+          window.localStorage.removeItem(PROGRESS_KEY);
+        } catch {
+          // ignore
+        }
+        restored.current = false;
         setDq(current);
         return;
       }
@@ -117,6 +161,12 @@ export default function SnowEstimatePage() {
   };
 
   const restart = () => {
+    restored.current = true;
+    try {
+      window.localStorage.removeItem(PROGRESS_KEY);
+    } catch {
+      // ignore
+    }
     setDq(null);
     setStep(0);
     setAnswers([]);
@@ -150,6 +200,11 @@ export default function SnowEstimatePage() {
         } catch {
           // Storage blocked: the thank-you page still shows.
         }
+      }
+      try {
+        window.localStorage.removeItem(PROGRESS_KEY);
+      } catch {
+        // ignore
       }
       setLocation('/thank-you?service=snow');
       window.scrollTo({ top: 0 });

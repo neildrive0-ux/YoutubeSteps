@@ -14,7 +14,7 @@ export default function SnowAndIceManagementPage() {
         intro: <p>Driveways plowed, walkways and steps cleared, and ice under control all winter. Seasonal plans from ${SITE.priceFrom}/month.</p>,
         points: [`Service from ~${SITE.triggerCm} cm`, '4 or 5 month plans', 'Fully insured in Alberta'],
       }}
-      quoteHref="/snow-removal-quote"
+      quoteHref="/snow-estimate"
       quoteLabel="Get a snow quote"
       included={{
         eyebrow: 'What is included',

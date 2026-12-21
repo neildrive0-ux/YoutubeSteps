@@ -70,7 +70,7 @@ export default function SnowRemovalPricesPage() {
             Want the details first?{' '}
             <Link href="/seasonal-snow-removal-contracts" className="font-semibold text-ice underline underline-offset-4">See how our seasonal contracts work</Link>.
           </p>
-          <Link href="/snow-removal-quote" onClick={() => trackQuoteClick('prices-inline')} className="inline-flex items-center gap-2 font-bold text-white hover:text-ice">
+          <Link href="/snow-estimate" onClick={() => trackQuoteClick('prices-inline')} className="inline-flex items-center gap-2 font-bold text-white hover:text-ice">
             Get your exact price <ArrowRight size={18} />
           </Link>
         </div>

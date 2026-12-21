@@ -64,7 +64,7 @@ function Hero() {
         {/* The phone bottom bar stays hidden while these buttons are on screen (see MobileCtaBar). */}
         <div data-hero-cta>
           <div className="grid grid-cols-2 gap-2 md:hidden">
-            <Link href="/snow-removal-quote" onClick={() => trackQuoteClick('hero')} className="inline-flex items-center justify-center gap-2 rounded-full bg-ice py-3.5 text-sm font-extrabold uppercase tracking-[0.06em] text-ink">
+            <Link href="/snow-estimate" onClick={() => trackQuoteClick('hero')} className="inline-flex items-center justify-center gap-2 rounded-full bg-ice py-3.5 text-sm font-extrabold uppercase tracking-[0.06em] text-ink">
               Get a Quote <ArrowRight size={16} aria-hidden="true" />
             </Link>
             <a href={SITE.phoneHref} onClick={trackCallClick} className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-ink/40 py-3.5 text-sm font-extrabold uppercase tracking-[0.06em] text-white backdrop-blur">
@@ -72,7 +72,7 @@ function Hero() {
             </a>
           </div>
           <div className="mt-10 hidden justify-center gap-3 md:flex">
-            <PillLink href="/snow-removal-quote" track="hero">Get a Snow Quote</PillLink>
+            <PillLink href="/snow-estimate" track="hero">Get a Snow Quote</PillLink>
             <CallLink />
           </div>
         </div>
@@ -330,7 +330,7 @@ function Process() {
                 <p className="text-base leading-relaxed md:text-lg text-slate-300">{step.text}</p>
                 {index === 0 && (
                   <div className="mt-5">
-                    <PillLink href="/snow-removal-quote" variant="dark" track="process">Reach out</PillLink>
+                    <PillLink href="/snow-estimate" variant="dark" track="process">Reach out</PillLink>
                   </div>
                 )}
               </div>
@@ -391,7 +391,7 @@ function Plans() {
         ))}
       </div>
       <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row" data-reveal>
-        <PillLink href="/snow-removal-quote" track="plans">Get my exact price</PillLink>
+        <PillLink href="/snow-estimate" track="plans">Get my exact price</PillLink>
         <PillLink href="/seasonal-snow-removal-contracts" variant="outline-dark">How contracts work</PillLink>
       </div>
       <p className="mt-6 text-center text-sm text-slate-400">Starting prices before tax. Your exact price is set in your written agreement after a free quote.</p>
