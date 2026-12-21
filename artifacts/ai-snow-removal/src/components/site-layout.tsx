@@ -82,12 +82,14 @@ export function SiteLayout({
   cta = true,
   ctaTitle,
   snow = true,
+  mobileBar = true,
 }: {
   page: PageMeta;
   children: ReactNode;
   cta?: boolean;
   ctaTitle?: string;
   snow?: boolean;
+  mobileBar?: boolean;
 }) {
   const [modalOpen, setModalOpen] = useState(false);
   const modalTriggerRef = useRef<HTMLElement | null>(null);
@@ -106,7 +108,7 @@ export function SiteLayout({
   return (
     <SignUpContext.Provider value={openSignUp}>
       <Seo page={page} />
-      <div className="min-h-screen bg-base pb-[76px] selection:bg-ice/30 selection:text-ink lg:pb-0">
+      <div className={`min-h-screen bg-base selection:bg-ice/30 selection:text-ink lg:pb-0 ${mobileBar ? 'pb-[76px]' : ''}`}>
         <div aria-hidden={modalOpen ? true : undefined} inert={modalOpen ? true : undefined} data-testid="site-background">
           <SiteHeader />
           <main>
@@ -115,7 +117,7 @@ export function SiteLayout({
           </main>
           <Footer />
         </div>
-        <MobileCtaBar />
+        {mobileBar && <MobileCtaBar />}
         <CookieConsent />
         {modalOpen && <SignUpModal onClose={closeSignUp} />}
       </div>
