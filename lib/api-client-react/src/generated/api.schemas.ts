@@ -56,6 +56,8 @@ export interface QuoteRequestInput {
   propertyAreas: QuoteRequestInputPropertyAreasItem[];
   /** @maxLength 200 */
   website?: string;
+  /** @maxLength 1000 */
+  quizAnswers?: string;
 }
 
 export type QuoteRequestPropertyAreasItem = typeof QuoteRequestPropertyAreasItem[keyof typeof QuoteRequestPropertyAreasItem];
