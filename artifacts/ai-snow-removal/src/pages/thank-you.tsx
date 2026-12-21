@@ -19,13 +19,15 @@ export default function ThankYouPage() {
       if (raw) {
         window.sessionStorage.removeItem(QUOTE_SUBMITTED_KEY);
         let submitted: ServiceKind = kind;
+        let qualified = false;
         try {
-          const parsed = JSON.parse(raw) as { service?: ServiceKind };
+          const parsed = JSON.parse(raw) as { service?: ServiceKind; source?: string };
           if (parsed.service === 'landscaping' || parsed.service === 'snow') submitted = parsed.service;
+          qualified = parsed.source === 'quiz';
         } catch {
           // Older format: plain request id.
         }
-        trackLead(submitted);
+        trackLead(submitted, qualified);
       }
     } catch {
       // Storage blocked: skip tracking rather than double count.
