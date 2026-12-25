@@ -4,27 +4,76 @@ import { Cookie } from 'lucide-react';
 import { readConsent, setConsent } from '@/lib/tracking';
 
 export const OPEN_COOKIE_SETTINGS = 'open-cookie-settings';
+const NOTICE_SEEN_KEY = 'ai-cookie-notice-seen';
+const NOTICE_MS = 12000;
 
 export function openCookieSettings() {
   window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS));
 }
 
-export function CookieConsent() {
-  const [open, setOpen] = useState(false);
+function noticeSeen() {
+  try {
+    return window.localStorage.getItem(NOTICE_SEEN_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+// First visit: a slim one-line notice that never covers the page and needs no tap. Cookies are on
+// unless the visitor opts out (here, or any time from "Cookie settings" in the footer).
+export function CookieConsent({ aboveMobileBar = true }: { aboveMobileBar?: boolean }) {
+  const [view, setView] = useState<'closed' | 'notice' | 'settings'>('closed');
 
   useEffect(() => {
-    if (readConsent() === null) setOpen(true);
-    const reopen = () => setOpen(true);
+    if (readConsent() === null && !noticeSeen()) setView('notice');
+    const reopen = () => setView('settings');
     window.addEventListener(OPEN_COOKIE_SETTINGS, reopen);
     return () => window.removeEventListener(OPEN_COOKIE_SETTINGS, reopen);
   }, []);
 
-  if (!open) return null;
+  useEffect(() => {
+    if (view !== 'notice') return;
+    const timer = window.setTimeout(dismissNotice, NOTICE_MS);
+    return () => window.clearTimeout(timer);
+  }, [view]);
+
+  function dismissNotice() {
+    try {
+      window.localStorage.setItem(NOTICE_SEEN_KEY, '1');
+    } catch {
+      // Storage blocked: the notice simply shows again next visit.
+    }
+    setView('closed');
+  }
 
   const choose = (choice: 'granted' | 'denied') => {
     setConsent(choice);
-    setOpen(false);
+    setView('closed');
   };
+
+  if (view === 'closed') return null;
+
+  if (view === 'notice') {
+    return (
+      <div
+        role="region"
+        aria-label="Cookie notice"
+        className={`fixed inset-x-0 z-[45] flex items-center justify-center gap-x-3 border-t border-white/10 bg-night/95 px-3 text-[12px] leading-none text-slate-300 backdrop-blur-md ${aboveMobileBar ? 'bottom-[70px] lg:bottom-0' : 'bottom-0'}`}
+        data-testid="cookie-notice"
+      >
+        <span className="py-3">
+          We use cookies to measure ads.{' '}
+          <Link href="/privacy-policy" className="underline underline-offset-2">Policy</Link>
+        </span>
+        <button type="button" onClick={() => choose('denied')} className="py-3 underline underline-offset-2 hover:text-white" data-testid="button-cookies-optout">
+          Opt out
+        </button>
+        <button type="button" onClick={dismissNotice} className="py-3 font-bold text-white" data-testid="button-cookies-ok">
+          OK
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -39,7 +88,7 @@ export function CookieConsent() {
           <Cookie size={18} aria-hidden="true" />
         </span>
         <div>
-          <p className="font-display text-base font-bold uppercase tracking-wide sm:text-lg">We use cookies</p>
+          <p className="font-display text-base font-bold uppercase tracking-wide sm:text-lg">Cookie settings</p>
           <p className="mt-1 text-[13px] leading-snug text-slate-300 sm:text-sm sm:leading-relaxed">
             We use cookies from Google and Meta to see which ads bring in quote requests and to show you relevant ads. You can accept or decline.{' '}
             <Link href="/privacy-policy" className="font-semibold text-ice underline underline-offset-2">Privacy &amp; cookie policy</Link>
