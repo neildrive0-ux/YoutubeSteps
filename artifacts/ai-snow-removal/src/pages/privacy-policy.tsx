@@ -89,7 +89,7 @@ const sections = [
         </p>
         <ul>
           <li><strong>What is measured:</strong> page visits, clicks on our phone number and quote buttons, and completed quote requests. We do not send your form answers (like your name or address) to Google or Meta from this website.</li>
-          <li><strong>Your choice:</strong> when you first visit, a banner lets you accept or decline these cookies. If you decline, Google is told not to use advertising cookies and the Meta pixel is switched off.</li>
+          <li><strong>Your choice:</strong> these cookies are on when you visit, and a short notice tells you so. You can opt out in that notice, or any time with the Cookie settings link at the bottom of the page. If you opt out, Google is told not to use advertising cookies and the Meta pixel is switched off.</li>
           <li><strong>Change your mind:</strong> use the &ldquo;Cookie settings&rdquo; link at the bottom of any page. You can also clear cookies in your browser.</li>
         </ul>
         <p>
