@@ -118,7 +118,7 @@ export function SiteLayout({
           <Footer />
         </div>
         {mobileBar && <MobileCtaBar />}
-        <CookieConsent aboveMobileBar={mobileBar} />
+        <CookieConsent />
         {modalOpen && <SignUpModal onClose={closeSignUp} />}
       </div>
     </SignUpContext.Provider>
