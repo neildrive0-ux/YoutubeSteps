@@ -75,9 +75,9 @@ export function QuizTrust({ onStart }: { onStart: () => void }) {
         <div className="mt-10 overflow-hidden rounded-3xl border border-white/10 bg-raise">
           <img
             src="/images/neil-tractors.webp"
-            alt="Neil from Ai Landscaping & Snow Removal beside his tractors in Grande Prairie"
-            width={1000}
-            height={722}
+            alt="Neil from Ai Landscaping & Snow Removal between two of his tractors in Grande Prairie"
+            width={1080}
+            height={1080}
             loading="lazy"
             decoding="async"
             className="w-full"
