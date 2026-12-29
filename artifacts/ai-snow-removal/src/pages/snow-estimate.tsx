@@ -6,6 +6,7 @@ import { PAGES, SITE } from '@/site';
 import { SiteLayout } from '@/components/site-layout';
 import { QUOTE_SUBMITTED_KEY } from '@/components/quote-section';
 import { SnowDrift } from '@/components/page-sections';
+import { QuizTrust } from '@/components/quiz-trust';
 import { trackQuizDisqualified } from '@/lib/tracking';
 
 // Qualifying quiz for paid traffic. Only people who pass every question reach the contact step,
@@ -95,6 +96,7 @@ export default function SnowEstimatePage() {
   const contactShownAt = useRef(0);
   const requestIdRef = useRef<string | null>(null);
   const restored = useRef(false);
+  const quizRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     try {
@@ -296,7 +298,7 @@ export default function SnowEstimatePage() {
           <p className="eyebrow text-center text-ice">Grande Prairie homeowners</p>
           <h1 id="page-title" className="heading-xl mt-3 text-center text-4xl md:text-5xl">See what snow removal costs for your driveway</h1>
           <p className="mt-3 text-center text-slate-300">5 quick taps. No email needed.</p>
-          <div className="mt-8 rounded-3xl border border-white/10 bg-raise p-6 shadow-[0_30px_80px_-30px_rgba(5,8,12,0.45)] sm:p-8">
+          <div ref={quizRef} className="mt-8 scroll-mt-28 rounded-3xl border border-white/10 bg-raise p-6 shadow-[0_30px_80px_-30px_rgba(5,8,12,0.45)] sm:p-8">
             {!dq && (
               <div className="mb-6">
                 <div className="flex items-center justify-between text-xs font-bold uppercase tracking-[0.14em] text-slate-400">
@@ -320,6 +322,7 @@ export default function SnowEstimatePage() {
         </div>
         <SnowDrift />
       </section>
+      <QuizTrust onStart={() => quizRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
     </SiteLayout>
   );
 }
